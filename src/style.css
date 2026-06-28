@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-devforge-border;
+  }
+
+  body {
+    @apply bg-devforge-bg text-devforge-text font-sans text-sm antialiased;
+    font-feature-settings: 'calt' 1, 'ss01' 1;
+  }
+
+  ::-webkit-scrollbar {
+    @apply w-2 h-2;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-devforge-border rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-devforge-text-muted;
+  }
+
+  ::selection {
+    @apply bg-devforge-accent-dim text-devforge-text;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-devforge-surface border border-devforge-border rounded-lg;
+  }
+
+  .glass-panel-elevated {
+    @apply bg-devforge-elevated border border-devforge-border rounded-lg;
+  }
+
+  .nav-item {
+    @apply flex items-center gap-2.5 px-3 py-2 rounded-md text-sm font-medium
+           text-devforge-text-secondary transition-all duration-75 ease-out
+           cursor-pointer select-none;
+  }
+
+  .nav-item:hover {
+    @apply bg-devforge-sidebar-hover text-[#CCCCCC];
+  }
+
+  .nav-item.active {
+    @apply bg-devforge-sidebar-active text-devforge-text;
+  }
+
+  .section-label {
+    @apply text-2xs font-semibold text-devforge-section-label uppercase tracking-wider
+           px-3 py-2;
+  }
+
+  .btn-ghost {
+    @apply flex items-center gap-2 px-3 py-1.5 rounded-md text-sm font-medium
+           text-devforge-text-secondary hover:text-devforge-text
+           hover:bg-devforge-surface transition-colors duration-75
+           cursor-pointer select-none;
+  }
+
+  .btn-primary {
+    @apply flex items-center gap-2 px-4 py-2 rounded-md text-sm font-medium
+           bg-devforge-accent text-devforge-bg hover:brightness-110
+           transition-all duration-75 cursor-pointer select-none;
+  }
+}

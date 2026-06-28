@@ -1,0 +1,71 @@
+appId: com.devforge.app
+productName: DevForge
+directories:
+  buildResources: resources
+  output: dist
+files:
+  - '!**/.vscode/*'
+  - '!src/*'
+  - '!shared/*'
+  - '!scripts/*'
+  - '!electron.vite.config.{js,ts,mjs,cjs}'
+  - '!{.eslintignore,.eslintrc,.prettierignore,.prettierrc,tsconfig.json,tsconfig.node.json,postcss.config.js,tailwind.config.ts}'
+  - '!{.gitignore,.npmrc}'
+extraResources:
+  - from: resources/
+    to: resources/
+    filter:
+      - '**/*'
+      - '!icon.svg'
+      - '!icon-256.png'
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: resources/icon.ico
+  artifactName: ${name}-${version}-setup.${ext}
+  certificateFile: ''
+  certificatePassword: ''
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: DevForge
+  uninstallDisplayName: DevForge
+mac:
+  target:
+    - target: dmg
+      arch:
+        - x64
+        - arm64
+    - target: zip
+      arch:
+        - x64
+        - arm64
+  icon: resources/icon.icns
+  artifactName: ${name}-${version}-${arch}.${ext}
+  category: public.app-category.developer-tools
+  hardenedRuntime: true
+  gatekeeperAssess: false
+linux:
+  target:
+    - target: AppImage
+      arch:
+        - x64
+    - target: deb
+      arch:
+        - x64
+  icon: resources/icon.png
+  artifactName: ${name}-${version}.${ext}
+  category: Development
+publish:
+  provider: generic
+  url: https://releases.devforge.app
+  channel: latest
+electronDownload:
+  mirror: ''
+npmRebuild: true
+asarUnpack:
+  - '**/*.node'
